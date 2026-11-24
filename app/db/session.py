@@ -19,4 +19,12 @@ async def get_tenant_session(tenant_id: str) -> AsyncIterator[AsyncSession]:
             text("SELECT set_config('app.current_tenant', :tenant_id, false)"),
             {"tenant_id": tenant_id},
         )
-        yield session
+        try:
+            yield session
+        finally:
+            try:
+                await session.rollback()  # clear any failed transaction first
+                await session.execute(text("SELECT set_config('app.current_tenant', '', false)"))
+                await session.commit()    
+            except Exception:
+                await session.invalidate()  # if cleanup fails, throw the connection away
