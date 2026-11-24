@@ -10,9 +10,9 @@ from app.tools.sql_tool import client, run_sql_tool
 
 settings = get_settings()
 
-MAX_STEPS = 6          # the LLM gets at most 6 rounds, so it can never loop forever
-MAX_TOOL_CHARS = 8000  # cut long tool results so we don't waste tokens
-MIN_SCORE = 0.6        # a starting GUESS; we will calibrate it with real numbers
+MAX_STEPS = 6          
+MAX_TOOL_CHARS = 8000  
+MIN_SCORE = 0.6        
 
 SYSTEM_PROMPT = (
     "You are a data analyst assistant for one company. Use the tools to answer.\n"
@@ -33,11 +33,10 @@ async def _run_tool(name: str, args: dict, tenant_id: str, state: dict) -> str:
     """Run one tool and return its result as text. Errors go back to the LLM as text."""
     try:
         if name == "query_database":
-            # a fresh session per call, so one failed query can't break the next
             async with get_tenant_session(tenant_id) as session:
                 result = await run_sql_tool(session, args["question"])
             state["last_rows"] = [dict(zip(result["columns"], row)) for row in result["rows"]]
-            return json.dumps(result, default=str)  # default=str handles Decimal and dates
+            return json.dumps(result, default=str)  
 
         if name == "search_documents":
             hits = await search_documents(tenant_id, args["question"])
@@ -48,7 +47,7 @@ async def _run_tool(name: str, args: dict, tenant_id: str, state: dict) -> str:
 
         if name == "run_python":
             res = await run_python(args["code"], state["last_rows"])
-            state["images"].extend(res["images"])  # images go to the widget, not the LLM
+            state["images"].extend(res["images"])  
             return json.dumps(
                 {
                     "ok": res["ok"],
@@ -83,10 +82,9 @@ async def run_agent(tenant_id: str, question: str, on_event=None, history=None) 
         )
         msg = resp.choices[0].message
 
-        if not msg.tool_calls:  # no tool requested = this is the final answer
+        if not msg.tool_calls:  
             return {"answer": msg.content, "steps": trace, "images": state["images"]}
 
-        # remember what the LLM asked for, then answer each request
         messages.append(
             {
                 "role": "assistant",
@@ -128,11 +126,11 @@ if __name__ == "__main__":
 
     async def main():
         tests = [
-            ("Acme", ACME, "What is our total sales amount?"),
-            ("Globex", GLOBEX, "What is our total sales amount?"),
+            ("Acme", ACME, "How many orders do we have?"),
+            ("Globex", GLOBEX, "How many orders do we have?"),
             ("Acme", ACME, "How many days do customers have to return a product?"),
             ("Globex", GLOBEX, "How many days do customers have to return a product?"),
-            ("Acme", ACME, "Show me a bar chart of sales by product"),
+            ("Acme", ACME, "Show me a bar chart of the top 5 product categories by revenue"),
             ("Acme", ACME, "What is the capital of Mars?"),
         ]
         for name, tid, q in tests:
@@ -141,6 +139,6 @@ if __name__ == "__main__":
             print(f"\n[{name}] {q}")
             print("  tools:", tools_used, "| charts:", len(out["images"]))
             print("  answer:", (out["answer"] or "")[:200])
-            await asyncio.sleep(2)  # be gentle with the free-tier rate limit
+            await asyncio.sleep(2)  
 
     asyncio.run(main())
