@@ -1,0 +1,11 @@
+Q8 [ACME] What is the average delivery time in days?
+   true:  8.8
+   agent: The average delivery time is **8.76 days**.
+   -> CHECK BY HAND
+
+Q10 [ACME] What percentage of delivered orders arrived late?
+   true:  5.9
+   agent: 5.89 % of delivered orders arrived late.
+   -> CHECK BY HAND
+
+0 of 2 matched automatically

@@ -1,0 +1,56 @@
+Q1 [ACME] How many orders do we have?
+   true:  41746
+   agent: We have **41,746 orders**.
+   -> MATCH
+
+Q2 [ACME] What is our total sales amount?
+   true:  5163867.22
+   agent: The total sales amount is **R$ 5,163,867.22**.
+   -> MATCH
+
+Q3 [ACME] Which product category has the highest revenue?
+   true:  bed_bath_table
+   agent: The product category with the highest revenue is **bed_bath_table**, generating **R$ 477,794.20**.
+   -> MATCH
+
+Q4 [ACME] What is the average review score?
+   true:  4.17
+   agent: Average review score: **4.17**.
+   -> MATCH
+
+Q5 [ACME] How many orders were delivered?
+   true:  40501
+   agent: There were **40,501** orders that were delivered.
+   -> MATCH
+
+Q6 [ACME] How many orders were canceled?
+   true:  327
+   agent: There were **327** orders that were canceled.
+   -> MATCH
+
+Q7 [ACME] What is the most used payment type?
+   true:  credit_card
+   agent: The most used payment type is **credit card**, with 31,633 sales.
+   -> CHECK BY HAND
+
+Q8 [ACME] What is the average delivery time in days?
+   true:  8.8
+   agent: The average delivery time is **‑10.38 days**, meaning orders are typically delivered about 10 days earlier than the estimated delivery date.
+   -> CHECK BY HAND
+
+Q9 [ACME] How many unique customers do we have?
+   true:  40302
+   agent: We have **40,302** unique customers.
+   -> MATCH
+
+Q10 [ACME] What percentage of delivered orders arrived late?
+   true:  5.9
+   agent: HTTP 502
+   -> CHECK BY HAND
+
+Q11 [GLOBEX] Which state has the most customers?
+   true:  RJ
+   agent: The state with the most customers is **RJ**, with 12,384 customers.
+   -> MATCH
+
+8 of 11 matched automatically

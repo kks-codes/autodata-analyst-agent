@@ -18,7 +18,7 @@ DATA_NOTES = """- About the data (a Brazilian online marketplace, 2016-2018):
   * For sales or revenue, leave out orders with status 'canceled' or 'unavailable', unless the question is about those orders.
   * Always show product categories using products.product_category_name_english (the other column is Portuguese).
   * Count unique people with customers.customer_unique_id; one person can have several customer_id values.
-  * When an order was placed = orders.order_purchase_timestamp. Delivery delay = order_delivered_customer_date minus order_estimated_delivery_date.
+  * When an order was placed = orders.order_purchase_timestamp. Delivery time = order_delivered_customer_date minus order_purchase_timestamp, in days. An order is late when order_delivered_customer_date is after order_estimated_delivery_date. Only use orders that have a delivered date.
   * order_status values: delivered, shipped, canceled, unavailable, invoiced, processing, created, approved.
   * review_score is 1 to 5 in order_reviews.
   * The tables `sales` and `documents` are not part of this dataset. Never use them in SQL."""
