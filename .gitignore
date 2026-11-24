@@ -1,0 +1,8 @@
+.env
+venv/
+.mpl_cache/
+test_docs/
+chart_test.png
+data/
+__pycache__/
+requirements.backup.txt
