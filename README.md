@@ -44,7 +44,7 @@ The [Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr
 ## Run it locally
 
 1. Create a Python 3.13 virtual environment and run `pip install -r requirements.txt`.
-2. Create a free Neon Postgres project and a Groq API key. Put your settings in `.env` (see `app/core/config.py` for the names). `.env` is git-ignored.
+2. Create a free Neon Postgres project and a Groq API key, then copy `.env.example` to `.env` and fill it in. `.env` is git-ignored.
 3. Run the SQL files in `migrations/` in order in the Neon SQL editor, then run `python -m app.core.security` to create API keys.
 4. Download the Olist CSVs into `data/olist/` and run `python scripts/load_olist.py`.
 5. Start the API: `uvicorn app.main:app --reload`
